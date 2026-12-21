@@ -1,0 +1,31 @@
+/* CV design D in Inter (closer to Dominik Moritz's CV), tuned for scanning:
+   - larger text (9.5pt) and a clear three-step contrast: near-black titles, mid-gray details, light-gray gutters
+   - section headings larger, semibold, in one muted teal; subheadings set apart by italics (cv-f.css: small caps) */
+@import url("cv-d.css");
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: italic; src: url("../fonts/inter-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: italic; src: url("../fonts/inter-latin-600-italic.woff2") format("woff2"); }
+
+:root {
+  --font-body: "Inter", system-ui, sans-serif;
+  --fs: 9.4pt; --lh: 1.42; --fs-small: 8pt;
+  --ink: #111; --muted: #6e6e6e; --faint: #767676; --accent: #9b2c7c;
+  --gl: 0.78in; --gap: 0.2in;
+}
+
+.cv-head h1 { font-size: 23pt; font-weight: 600; letter-spacing: -0.02em; }
+
+/* Level 1: section heading. Bigger, semibold, teal, with clear space above. */
+.s { margin-top: 22pt; }
+.s > h2 { font-size: 14.5pt; font-weight: 600; letter-spacing: -0.01em; color: var(--accent); margin-bottom: 8pt; }
+
+/* Level 2: subheading. Italic, ink, a step above body size. */
+.g-h { font-size: 9.8pt; font-weight: 600; font-style: italic; color: var(--ink); margin-top: 12pt; margin-bottom: 5pt; }
+
+/* Level 3: entry titles near-black; everything secondary clearly gray */
+.t, .m { color: var(--ink); }
+.d, .pub .rt, .rt { color: var(--muted); }
+.l { color: var(--faint); }
+.r { margin-bottom: 6pt; }
+.r.pub { margin-bottom: 7.5pt; }

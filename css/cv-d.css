@@ -1,0 +1,69 @@
+/* CV design D, "Gutters", serif version. Three columns on every row: left gutter (years, paper numbers), main text,
+   right gutter (place, venue, role, patent number). No italics; hierarchy comes from size, weight and gray.
+   cv-e.css is the same layout set in Inter. */
+@import url("cv-base.css");
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: normal; src: url("../fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-style: normal; src: url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --font-body: "Source Serif 4", Georgia, serif;
+  --fs: 9.5pt; --lh: 1.4; --fs-small: 8.25pt;
+  --ink: #161616; --muted: #666; --faint: #8a8a8a; --accent: #2b5f6b;
+  --gl: 0.8in;   /* left gutter */
+  --gr: 1.05in;  /* right gutter */
+  --gap: 0.18in;
+  --nums: lining-nums;  /* tabular figures only in the gutters (.l): in Inter, tnum also widens hyphens */
+}
+
+cite, .venue, em { font-style: normal; }  /* no italics in body text */
+
+/* Every row: left gutter | main | right gutter */
+.r { display: grid; grid-template-columns: var(--gl) minmax(0, 1fr) var(--gr); column-gap: var(--gap); margin-bottom: 5pt; break-inside: avoid; }
+.r.line { margin-bottom: 1.5pt; }
+.r.yr-start { margin-top: 5pt; }
+.l, .rt { font-size: var(--fs-small); color: var(--faint); padding-top: 0.12em; }
+.l { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rt { text-align: right; }
+.m { min-width: 0; }
+.t { color: var(--ink); }
+.d { color: var(--muted); }
+
+/* Header and section heads line up with the main column */
+.cv-head, .s > h2, .g-h, .s > .note { margin-left: calc(var(--gl) + var(--gap)); }
+.cv-head h1 { font-size: 24pt; font-weight: 400; line-height: 1.1; letter-spacing: -0.005em; margin-bottom: 8pt; }
+.head-cols { display: grid; grid-template-columns: 1fr auto; gap: 0 0.3in; color: var(--muted); }
+.updated { font-size: var(--fs-small); color: var(--faint); margin-top: 2pt; }
+ul.contact { list-style: none; margin: 0; padding: 0; text-align: right; }
+.contact li::after { content: none !important; }
+
+.s { margin-top: 17pt; }
+.s > h2 { font-size: 13pt; font-weight: 400; color: var(--ink); margin-bottom: 7pt; break-after: avoid; }
+.g-h { font-size: var(--fs); font-weight: 600; margin-top: 9pt; margin-bottom: 4pt; break-after: avoid; }
+.s > .note { font-size: var(--fs-small); color: var(--faint); margin-bottom: 2pt; }
+
+.org { margin-top: 7pt; break-after: auto; }
+.org-head { break-after: avoid; }  /* keep a multi-role employer with its first role; nothing else chains */
+.org-h { font-size: var(--fs); font-weight: 600; }
+.r.sub { margin-bottom: 3.5pt; }
+/* Years after each title in a merged entry: same size and gray as the left-gutter dates */
+.role-yr { font-size: var(--fs-small); color: var(--faint); margin-left: 0.3em; font-variant-numeric: tabular-nums; }
+
+/* Publications: year once per year, then the paper number */
+.pub .l { display: grid; grid-template-columns: 1fr auto; column-gap: 0.4em; }
+.pub .yr { text-align: left; color: var(--faint); }
+.pub .num { color: var(--faint); }
+/* My name in author lists: darker than the other authors, but regular weight so it doesn't compete with titles */
+.pub strong.me { white-space: nowrap; font-weight: 400; color: var(--ink); }
+.pub .t { font-weight: 600; }
+.pub .rt { color: var(--muted); }
+/* Paper awards sit under the venue in the right gutter, in the accent color */
+.rt .award { white-space: normal; font-size: var(--fs-small); font-weight: 600; color: var(--accent); text-transform: none; letter-spacing: 0; line-height: 1.25; margin-top: 1.5pt; }
+
+.pub .rt .award { max-width: 0.85in; margin-left: auto; }  /* paper awards wrap to two short lines */
+
+/* Sections whose right-gutter text is long (talk venues, universities, outlets) get a wider right gutter.
+   The right edge stays aligned with every other section. */
+.s.wide { --gr: 1.45in; }
+.s.wide .rt { line-height: 1.3; }
+.award::before { content: none; }
+.r.pub { margin-bottom: 6pt; }

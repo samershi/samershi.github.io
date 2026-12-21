@@ -1,0 +1,32 @@
+/* Site theme (picked 2026-12-17): Source Serif 4 for the name and page titles, Inter for text, IBM Plex Mono for
+   metadata (venues, years); section titles in the serif, in the accent color, berry accent (2026-12-17; was teal), white background. Fonts are self-hosted (copied from
+   @fontsource by eleventy.config.js). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/inter-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 600; font-display: swap; src: url("/fonts/inter-latin-600-italic.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-head: "Source Serif 4", Georgia, serif;
+  --font-meta: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --size-body: 1rem;
+  --h1-size: 2.3rem; --h1-tracking: -0.01em; --h2-size: 1.45rem; --h2-tracking: -0.01em; --h2-transform: none;
+  --bg: #ffffff; --text: #18181b; --muted: #5d5d66; --rule: #e4e4e7; --placeholder: #f0f0f2;
+  --accent: #9b2c7c; --badge-bg: #f8e4f3; --badge-text: #84256a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121314; --text: #e7e7ea; --muted: #a1a1aa; --rule: #2e2f33; --placeholder: #232427;
+    --accent: #f5a3dc; --badge-bg: #3e1b35; --badge-text: #f8c4e8;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121314; --text: #e7e7ea; --muted: #a1a1aa; --rule: #2e2f33; --placeholder: #232427;
+  --accent: #f5a3dc; --badge-bg: #3e1b35; --badge-text: #f8c4e8;
+}
